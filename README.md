@@ -1,6 +1,6 @@
 <div align="center">
 
-# TakTak 🐾
+# 꾹꾹이 🐾
 
 **내가 타자를 치면 옆에서 같이 타자를 치는 고양이와 강아지**
 
@@ -8,12 +8,14 @@
 
 [소개 · 사용법](https://lovejoohero0228.github.io/taktak-release/) · [내려받기](https://github.com/lovejoohero0228/taktak-release/releases/latest) · [버그 제보](https://github.com/lovejoohero0228/taktak-release/issues)
 
-<a href="https://lovejoohero0228.github.io/taktak-release/"><img src="docs/hero.gif" alt="TakTak 화면" width="720"></a>
+<a href="https://lovejoohero0228.github.io/taktak-release/"><img src="docs/hero.gif" alt="꾹꾹이 화면" width="720"></a>
 
 </div>
 
-> **이 저장소는 TakTak을 나눠 주는 곳이에요.** 설치 스크립트, 실행 파일, 소개 페이지가 여기 있어요.
+> **이 저장소는 꾹꾹이를 나눠 주는 곳이에요.** 설치 스크립트, 실행 파일, 소개 페이지가 여기 있어요.
 > 마음에 드셨다면 별 ⭐ 하나 눌러 주세요.
+
+> 💻 **아직은 맥에서만 쓸 수 있어요.** 윈도우 버전은 아직 없어요.
 
 ## 설치
 
@@ -25,7 +27,7 @@
 curl -fsSL https://raw.githubusercontent.com/lovejoohero0228/taktak-release/main/install-mac.sh | bash
 ```
 
-처음 켜면 캐릭터 위의 **입력 모니터링 켜기**를 누르고 TakTak을 켜 주세요. 그래야 타자에 맞춰 움직여요.
+처음 켜면 캐릭터 위의 **입력 모니터링 켜기**를 누르고 꾹꾹이를 켜 주세요. 그래야 타자에 맞춰 움직여요.
 
 AI 에게 시켜서 설치하는 방법, 노는 방법, 꾸미기는 [소개 페이지](https://lovejoohero0228.github.io/taktak-release/)에 있어요.
 
@@ -44,7 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/lovejoohero0228/taktak-release/main
 | | |
 | --- | --- |
 | `install-mac.sh`, `uninstall-mac.sh` | 설치 · 삭제 스크립트 |
-| [릴리스](https://github.com/lovejoohero0228/taktak-release/releases/latest) | `taktak-mac.zip` (설치 명령이 받는 파일), `TakTak-버전.dmg` (직접 설치용) |
+| [릴리스](https://github.com/lovejoohero0228/taktak-release/releases/latest) | `taktak-mac.zip` (설치 명령이 받는 파일), `kkukkuki-버전.dmg` (직접 설치용) |
 | `docs/` | [소개 페이지](https://lovejoohero0228.github.io/taktak-release/) |
 
 설치 스크립트는 앱을 내 사용자 폴더에 내려받아 실행할 뿐이에요. 짧으니 실행 전에 직접 읽어 볼 수 있어요.
