@@ -19,16 +19,10 @@
 <meta name="twitter:image" content="https://lovejoohero0228.github.io/taktak-release/hero.jpg?v=3">
 <style>
   :root {
+    color-scheme: only light;
     --bg: #fffaee; --card: #fffefa; --ink: #453521; --soft: #75634a; --line: #eedfc0;
     --accent: #9a5b12; --accent-ink: #ffffff; --tint: #fbeecf; --code: #3a2c1b; --code-ink: #fff1d6;
     --sky1: #ffe49c; --sky2: #f8dcb0; --band: #fdf2d8; --hero-ink: #4a3519; --chip: rgba(255,255,255,.55); --chip-line: rgba(150,100,30,.28); --media: #fbe8c6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1f1a13; --card: #2b241a; --ink: #f7ecd9; --soft: #c2b196; --line: #473b29;
-      --accent: #f2bf5e; --accent-ink: #2b1d08; --tint: #372d1f; --code: #15110b; --code-ink: #f8ead0;
-      --sky1: #4a3414; --sky2: #6d5024; --band: #262016; --hero-ink: #fff3da; --chip: rgba(255,240,205,.14); --chip-line: rgba(255,235,190,.3); --media: #4a3a22;
-    }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -324,7 +318,6 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     function size() { var d = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
     function make(low) { return { x: Math.random() * W, y: low ? H + 30 : Math.random() * H, s: 16 + Math.random() * 16, v: 10 + Math.random() * 18, p: Math.random() * 6.28, t: L[Math.random() * L.length | 0] }; }
-    var dark = matchMedia('(prefers-color-scheme: dark)');
     size(); addEventListener('resize', size);
     for (var i = 0; i < 26; i++) F.push(make(false));
     x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -334,9 +327,9 @@
       for (var i = 0; i < F.length; i++) {
         var f = F[i]; f.y -= f.v * dt; f.p += dt * 0.6;
         if (f.y < -40) F[i] = f = make(true);
-        x.save(); x.translate(f.x, f.y); x.rotate(Math.sin(f.p) * 0.25); x.globalAlpha = dark.matches ? 0.12 : 0.45;
+        x.save(); x.translate(f.x, f.y); x.rotate(Math.sin(f.p) * 0.25); x.globalAlpha = 0.45;
         x.fillStyle = '#fff'; x.beginPath(); x.roundRect ? x.roundRect(-f.s / 2, -f.s / 2, f.s, f.s, f.s * 0.25) : x.rect(-f.s / 2, -f.s / 2, f.s, f.s); x.fill();
-        x.globalAlpha = dark.matches ? 0.3 : 0.5; x.fillStyle = dark.matches ? '#fff3da' : '#8a5a14'; x.font = '700 ' + f.s * 0.55 + 'px sans-serif'; x.fillText(f.t, 0, 1); x.restore();
+        x.globalAlpha = 0.5; x.fillStyle = '#8a5a14'; x.font = '700 ' + f.s * 0.55 + 'px sans-serif'; x.fillText(f.t, 0, 1); x.restore();
       }
       requestAnimationFrame(tick);
     });
