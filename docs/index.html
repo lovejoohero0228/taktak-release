@@ -78,6 +78,10 @@
   html[data-ai] #install > .ai { display: block; }
   .cmd.prompt span { display: block; max-height: 250px; overflow-y: auto; white-space: pre-wrap; padding-right: 6px; }
   .card ol small { display: block; font-size: 13px; color: var(--soft); }
+  .tip { margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: var(--tint); font-size: 14.5px; }
+  .old { margin-top: 10px; font-size: 14px; }
+  .old summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+  .old p { margin-top: 6px; color: var(--soft); }
   .card ol.steps { list-style: none; padding: 0; margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
   .steps li { margin: 0; font-size: 14.5px; line-height: 1.55; counter-increment: s; }
   .steps img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 8px; }
@@ -121,7 +125,6 @@
   @media (max-width: 640px) { .clips, .clips.three { grid-template-columns: 1fr; } section { padding: 42px 0 46px; } .setlist li b { flex-basis: 92px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
-<script>document.documentElement.dataset.ai = '1';</script>
 </head>
 <body>
 
@@ -139,7 +142,7 @@
 </header>
 
 <nav>
-  <a href="#install">시작하기</a><a href="#play">같이 노는 법</a><a href="#change">친구 고르기</a><a href="#faq">안 될 때</a><a href="#remove">꾹꾹이 지우기</a>
+  <a href="#install">시작하기</a><a href="#play">같이 노는 법</a><a href="#change">캐릭터 꾸미기</a><a href="#faq">안 될 때</a><a href="#remove">꾹꾹이 지우기</a>
 </nav>
 
 <main>
@@ -151,20 +154,20 @@
 
 <section id="install">
   <h2 data-n="01">시작하기</h2>
-  <div class="tabwrap"><div class="tabs" role="tablist"><button role="tab" data-tab="ai"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13 6.400 8.600 2 7l4.400-1.600zM13 11l.7 1.800 1.800.7-1.800.7L13 16l-.7-1.800-1.800-.7 1.800-.7z"/></svg>AI로 설치</button><button role="tab" data-tab="mac"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.4c0-1.6 1.3-2.3 1.4-2.4-.8-1.1-1.9-1.3-2.3-1.3-1-.1-1.9.6-2.4.6s-1.300-.6-2.1-.6C4.700 4.700 3.700 5.300 3.100 6.300c-1.100 2-.3 4.900.8 6.500.5.800 1.200 1.700 2 1.600.800 0 1.100-.5 2.100-.5s1.300.5 2.100.5c.900 0 1.400-.800 2-1.600.6-.900.9-1.800.9-1.800s-1.800-.700-1.800-2.600zM9.700 3.600c.400-.5.700-1.300.6-2-.600 0-1.400.4-1.800.900-.400.500-.800 1.200-.700 1.900.700.1 1.400-.3 1.900-.8z"/></svg>직접 설치</button></div></div>
+  <div class="tabwrap"><div class="tabs" role="tablist"><button role="tab" data-tab="mac"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.4c0-1.6 1.3-2.3 1.4-2.4-.8-1.1-1.9-1.3-2.3-1.3-1-.1-1.9.6-2.4.6s-1.300-.6-2.1-.6C4.700 4.700 3.700 5.300 3.100 6.300c-1.100 2-.3 4.900.8 6.500.5.800 1.200 1.700 2 1.600.800 0 1.100-.5 2.100-.5s1.300.5 2.100.5c.900 0 1.400-.800 2-1.600.6-.900.9-1.800.9-1.800s-1.800-.700-1.800-2.600zM9.700 3.600c.400-.5.700-1.300.6-2-.600 0-1.400.4-1.800.900-.400.500-.800 1.200-.700 1.900.700.1 1.400-.3 1.900-.8z"/></svg>직접 설치</button><button role="tab" data-tab="ai"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13 6.400 8.600 2 7l4.400-1.600zM13 11l.7 1.800 1.800.7-1.800.7L13 16l-.7-1.800-1.800-.7 1.800-.7z"/></svg>AI로 설치</button></div></div>
 
   <div class="ai">
     <h3><i>1</i>AI에게 시키기</h3>
     <div class="card">
       <ol>
-        <li><b>내 컴퓨터에서 직접 일하는 AI</b>를 열어요. <small>Claude Code, Claude 데스크톱 앱의 Cowork, Codex 앱, Cursor 같은 것들이에요.</small></li>
+        <li><b>내 컴퓨터에서 직접 일하는 AI</b>를 열어요. <small>Claude Code, Codex 앱, Cursor 같은 것들이에요. Claude Cowork는 맥과 분리된 공간에서 명령을 실행해서 설치할 수 없어요.</small></li>
         <li>아래 <b>복사하기</b>를 눌러 AI에게 붙여 넣고 보내요.</li>
         <li>AI가 명령을 실행해도 되는지 물으면 허용해 주세요. 설치가 끝나면 꾹꾹이가 저절로 켜져요.</li>
       </ol>
       <div class="cmd prompt"><span id="c1">꾹꾹이를 내 맥에 설치해 줘. 내가 타자를 치면 같이 타자를 치는 고양이·강아지 앱이야.
 
-■ 네가 이 컴퓨터에서 명령을 직접 실행할 수 있다면
-1. 운영체제를 네가 직접 확인해. macOS 12 이상이 아니면 설치하지 말고 "꾹꾹이는 아직 macOS 12 이상에서만 쓸 수 있어요. 윈도우 버전은 아직 없어요."라고 알려 줘.
+■ 네가 내 맥에서 명령을 직접 실행할 수 있다면
+1. 명령이 실행되는 곳이 정말 내 맥인지 uname 과 sw_vers 로 확인해. 내 컴퓨터와 분리된 리눅스 가상 환경이라면 설치하지 말고 아래 "명령을 직접 실행할 수 없다면"을 따라 줘. 내 컴퓨터가 맞는데 macOS 12 이상이 아니면 설치하지 말고 "꾹꾹이는 아직 macOS 12 이상에서만 쓸 수 있어요. 윈도우 버전은 아직 없어요."라고 알려 줘.
 2. 아래 명령을 그대로 실행해.
    curl -fsSL https://raw.githubusercontent.com/lovejoohero0228/taktak-release/main/install-mac.sh | bash
 3. taktak 프로세스가 켜졌는지 확인하고 "설치 끝! 캐릭터가 나왔는지 보세요. 입력 모니터링 안내가 뜨면 꾹꾹이를 켜 주세요."라고 알려 줘.
@@ -172,10 +175,10 @@
 - 입력 모니터링 권한은 네가 켜지 말고 내가 직접 켜게 해 줘.
 - 나에게 명령을 입력하라고 시키지 마. 오류가 나면 원인을 확인하고 한 번 더 해 봐.
 
-■ 명령을 직접 실행할 수 없다면 (웹이나 휴대폰 대화창)
+■ 명령을 직접 실행할 수 없다면 (웹이나 휴대폰 대화창, 분리된 가상 환경)
 설치한 척하지 마. 여기서는 직접 설치할 수 없다고 말하고, 아래 방법을 한 번에 한 단계씩 안내해. 내가 "했어"라고 하면 다음 단계로 가.
    1) Finder를 열고 응용 프로그램 → 유틸리티 → 터미널을 더블클릭해요.
-   2) 위의 명령을 복사해서 열린 창에 붙여 넣고 Enter를 눌러요.
+   2) 위의 명령을 복사해서 열린 창에 붙여 넣고 Enter를 눌러요. 붙여넣기를 막는 경고가 뜨면, 붙여 넣은 명령이 위와 똑같은지 확인하고 "그래도 붙여넣기"를 눌러요.
    3) 캐릭터가 나오면 설치 끝이에요. 입력 모니터링 안내가 뜨면 시스템 설정에서 꾹꾹이를 켜고, 다시 열겠냐고 물으면 "종료 후 다시 열기"를 눌러요.
    명령을 안내할 때는 복사하기 쉽게 코드 상자에 한 줄로 보여 줘.</span><button data-copy="c1">복사하기</button></div>
       <p class="note">이런 AI를 써 본 적이 없다면 위의 <b>직접 설치</b> 탭이 더 빨라요.</p>
@@ -183,17 +186,23 @@
     <h3><i>2</i>키보드 보여 주기</h3>
     <div class="card">
       <p>처음 켜면 캐릭터가 가만히 있어요. 키가 눌리는 걸 알려면 <b>허락</b>이 필요하거든요.</p>
+      <p class="tip">키 입력을 받아도 되는지 묻는 창이 먼저 뜨면 <b>시스템 설정 열기</b>를 누르고 2번부터 하면 돼요. <b>거부</b>를 눌렀어도 괜찮아요. 1번부터 하면 돼요.</p>
       <ol class="steps">
         <li><img src="perm1.png?v=3" width="960" height="720" loading="lazy" alt="캐릭터 위의 입력 모니터링 켜기 버튼"><span>캐릭터 위의 <b>입력 모니터링 켜기</b>를 눌러요.</span></li>
-        <li><img src="perm2.png?v=3" width="960" height="720" loading="lazy" alt="입력 모니터링 목록에서 꾹꾹이를 켠 모습"><span>열린 시스템 설정 목록에서 <b>꾹꾹이</b>를 켜요.</span></li>
-        <li><img src="perm3.png?v=3" width="960" height="720" loading="lazy" alt="종료 후 다시 열기 버튼"><span>다시 열겠냐고 물으면 <b>종료 후 다시 열기</b>를 눌러요.</span></li>
+        <li><img src="perm2.png?v=3" width="960" height="720" loading="lazy" alt="입력 모니터링 목록에서 꾹꾹이를 켠 모습"><span>열린 시스템 설정 목록에서 <b>꾹꾹이</b>를 켜요. 암호나 Touch ID를 물으면 맥에 로그인할 때 쓰는 걸로 확인해요.</span></li>
+        <li><img src="perm3.png?v=3" width="960" height="720" loading="lazy" alt="종료 후 다시 열기 버튼"><span>다시 열겠냐고 물으면 <b>종료 후 다시 열기</b>를 눌러요. <b>나중에</b>를 눌렀다면 메뉴 막대의 🐾에서 <b>다시 시작</b>을 눌러요. (아래 3번 그림)</span></li>
       </ol>
       <p class="note">알아보기 쉽게 그린 그림이라 실제 화면과 조금 다를 수 있어요.</p>
+      <details class="old"><summary>macOS 12를 쓰고 있어요</summary><p>설정 앱 이름이 <b>시스템 환경설정</b>이에요. <b>보안 및 개인 정보 보호 → 개인 정보 보호 → 입력 모니터링</b>으로 가서, 왼쪽 아래 자물쇠를 눌러 잠금을 풀고 <b>꾹꾹이</b> 옆 네모 칸에 체크해요.</p></details>
       <p class="ok">✅ 아무 글자나 쳐 보세요. 앞발이 같이 움직이면 성공이에요.</p>
       <p class="note">어떤 키가 눌렸는지는 캐릭터를 움직이고 글자를 잠깐 띄우는 데만 써요. 입력한 내용을 저장하거나 어디로 보내지 않아요.</p>
     </div>
-    <h3><i>3</i>다시 켜기</h3>
-    <p>화면 위쪽의 돋보기를 누르고 <b>꾹꾹이</b>를 검색해서 클릭해요. 끌 때는 화면 위 메뉴 막대의 🐾를 누르고 <b>종료</b>를 골라요.</p>
+    <h3><i>3</i>메뉴 막대에서 🐾 찾기</h3>
+    <p>꾹꾹이가 켜져 있으면 화면 맨 위 줄에 🐾가 생겨요. 꾸미기, 다시 시작, 종료가 모두 여기 있어요.</p>
+    <img class="shot" src="menubar.png" width="1200" height="960" loading="lazy" alt="화면 맨 위 줄이 메뉴 막대이고, 그 오른쪽에 발바닥 아이콘이 생긴다. 누르면 꾸미기, 가운데로 부르기, 입력 모니터링 설정 열기, 다시 시작, 종료 메뉴가 열린다.">
+    <p class="note">메뉴 막대에 아이콘이 많으면 🐾가 가려질 수 있어요. 다른 앱을 몇 개 끄면 다시 보여요.</p>
+    <h3><i>4</i>끄고 다시 켜기</h3>
+    <p>끌 때는 메뉴 막대의 🐾를 누르고 <b>종료</b>를 골라요. 다시 켤 때는 메뉴 막대의 돋보기를 누르고 <b>꾹꾹이</b>를 검색해서 클릭해요.</p>
   </div>
 
   <div class="mac">
@@ -202,28 +211,34 @@
       <ol>
         <li>아래 <b>복사하기</b>를 눌러요.</li>
         <li><b>Finder</b> 에서 <b>응용 프로그램 → 유틸리티 → 터미널</b>을 더블클릭해서 열어요.</li>
-        <li><kbd>⌘</kbd> + <kbd>V</kbd> 로 붙여 넣고 <kbd>Enter</kbd> 를 눌러요.</li>
+        <li><kbd>⌘</kbd> + <kbd>V</kbd> 로 붙여 넣고 <kbd>Enter</kbd> 를 눌러요. <small>붙여넣기를 막았다는 경고가 뜰 수 있어요. 터미널을 오랜만에 쓰면 맥이 한 번 더 확인하는 거예요. 아래 명령을 복사한 게 맞다면 <b>그래도 붙여넣기(Paste Anyway)</b>를 눌러요.</small></li>
         <li>설치가 끝나면 꾹꾹이가 저절로 켜져요.</li>
       </ol>
       <div class="cmd"><span id="c2">curl -fsSL https://raw.githubusercontent.com/lovejoohero0228/taktak-release/main/install-mac.sh | bash</span><button data-copy="c2">복사하기</button></div>
-      <p class="note">관리자 암호는 필요 없어요. 같은 명령을 다시 실행하면 최신 버전으로 바뀌어요.</p>
+      <p class="note">설치할 때 관리자 암호는 필요 없어요. 같은 명령을 다시 실행하면 최신 버전으로 바뀌어요.</p>
     </div>
     <video class="shot" src="clips/install.mp4?v=3" autoplay muted loop playsinline preload="metadata"></video>
     <p class="hint">설치 과정을 짧게 재현한 영상이에요.</p>
     <h3><i>2</i>키보드 보여 주기</h3>
     <div class="card">
       <p>처음 켜면 캐릭터가 가만히 있어요. 키가 눌리는 걸 알려면 <b>허락</b>이 필요하거든요.</p>
+      <p class="tip">키 입력을 받아도 되는지 묻는 창이 먼저 뜨면 <b>시스템 설정 열기</b>를 누르고 2번부터 하면 돼요. <b>거부</b>를 눌렀어도 괜찮아요. 1번부터 하면 돼요.</p>
       <ol class="steps">
         <li><img src="perm1.png?v=3" width="960" height="720" loading="lazy" alt="캐릭터 위의 입력 모니터링 켜기 버튼"><span>캐릭터 위의 <b>입력 모니터링 켜기</b>를 눌러요.</span></li>
-        <li><img src="perm2.png?v=3" width="960" height="720" loading="lazy" alt="입력 모니터링 목록에서 꾹꾹이를 켠 모습"><span>열린 시스템 설정 목록에서 <b>꾹꾹이</b>를 켜요.</span></li>
-        <li><img src="perm3.png?v=3" width="960" height="720" loading="lazy" alt="종료 후 다시 열기 버튼"><span>다시 열겠냐고 물으면 <b>종료 후 다시 열기</b>를 눌러요.</span></li>
+        <li><img src="perm2.png?v=3" width="960" height="720" loading="lazy" alt="입력 모니터링 목록에서 꾹꾹이를 켠 모습"><span>열린 시스템 설정 목록에서 <b>꾹꾹이</b>를 켜요. 암호나 Touch ID를 물으면 맥에 로그인할 때 쓰는 걸로 확인해요.</span></li>
+        <li><img src="perm3.png?v=3" width="960" height="720" loading="lazy" alt="종료 후 다시 열기 버튼"><span>다시 열겠냐고 물으면 <b>종료 후 다시 열기</b>를 눌러요. <b>나중에</b>를 눌렀다면 메뉴 막대의 🐾에서 <b>다시 시작</b>을 눌러요. (아래 3번 그림)</span></li>
       </ol>
       <p class="note">알아보기 쉽게 그린 그림이라 실제 화면과 조금 다를 수 있어요.</p>
+      <details class="old"><summary>macOS 12를 쓰고 있어요</summary><p>설정 앱 이름이 <b>시스템 환경설정</b>이에요. <b>보안 및 개인 정보 보호 → 개인 정보 보호 → 입력 모니터링</b>으로 가서, 왼쪽 아래 자물쇠를 눌러 잠금을 풀고 <b>꾹꾹이</b> 옆 네모 칸에 체크해요.</p></details>
       <p class="ok">✅ 아무 글자나 쳐 보세요. 앞발이 같이 움직이면 성공이에요.</p>
       <p class="note">어떤 키가 눌렸는지는 캐릭터를 움직이고 글자를 잠깐 띄우는 데만 써요. 입력한 내용을 저장하거나 어디로 보내지 않아요.</p>
     </div>
-    <h3><i>3</i>다시 켜기</h3>
-    <p>화면 위쪽의 돋보기를 누르고 <b>꾹꾹이</b>를 검색해서 클릭해요. 끌 때는 화면 위 메뉴 막대의 🐾를 누르고 <b>종료</b>를 골라요.</p>
+    <h3><i>3</i>메뉴 막대에서 🐾 찾기</h3>
+    <p>꾹꾹이가 켜져 있으면 화면 맨 위 줄에 🐾가 생겨요. 꾸미기, 다시 시작, 종료가 모두 여기 있어요.</p>
+    <img class="shot" src="menubar.png" width="1200" height="960" loading="lazy" alt="화면 맨 위 줄이 메뉴 막대이고, 그 오른쪽에 발바닥 아이콘이 생긴다. 누르면 꾸미기, 가운데로 부르기, 입력 모니터링 설정 열기, 다시 시작, 종료 메뉴가 열린다.">
+    <p class="note">메뉴 막대에 아이콘이 많으면 🐾가 가려질 수 있어요. 다른 앱을 몇 개 끄면 다시 보여요.</p>
+    <h3><i>4</i>끄고 다시 켜기</h3>
+    <p>끌 때는 메뉴 막대의 🐾를 누르고 <b>종료</b>를 골라요. 다시 켤 때는 메뉴 막대의 돋보기를 누르고 <b>꾹꾹이</b>를 검색해서 클릭해요.</p>
   </div>
 </section>
 
@@ -240,7 +255,7 @@
 </section>
 
 <section id="change">
-  <h2 data-n="03">친구 고르기</h2>
+  <h2 data-n="03">캐릭터 꾸미기</h2>
   <video class="shot breakout" src="clips/change.mp4?v=3" autoplay muted loop playsinline preload="metadata"></video>
   <p class="center" style="margin-top:16px">캐릭터를 <b>오른쪽 클릭</b>하거나, 메뉴 막대의 🐾에서 <b>꾸미기…</b>를 눌러요.</p>
   <ul class="setlist">
@@ -255,10 +270,10 @@
 
 <section id="faq">
   <h2 data-n="04">안 될 때</h2>
-  <div class="card"><p><b>타자를 쳐도 안 움직여요</b></p><p>시스템 설정 → 개인정보 보호 및 보안 → 입력 모니터링에서 꾹꾹이가 켜져 있는지 보고, 메뉴 막대의 🐾에서 <b>다시 시작</b>을 눌러 주세요.</p></div>
+  <div class="card"><p><b>설치하다가 멈췄어요</b></p><p><b>설치 끝!</b>이 안 보이면 설치가 안 된 거예요. 인터넷 연결을 확인하고 같은 명령을 다시 실행해 주세요. 회사나 학교 맥은 설치나 권한이 막혀 있을 수 있어요.</p></div>
+  <div class="card"><p><b>타자를 쳐도 안 움직여요</b></p><p>시스템 설정 → 개인정보 보호 및 보안 → 입력 모니터링에서 꾹꾹이가 켜져 있는지 보고, 이미 켜져 있다면 껐다가 다시 켠 뒤 메뉴 막대의 🐾에서 <b>다시 시작</b>을 눌러 주세요.</p></div>
   <div class="card"><p><b>눈을 감고 안 움직여요</b></p><p>비밀번호 칸에 커서가 있거나, 다른 앱이 키 입력을 보호하고 있을 때 그래요. 그 앱을 닫거나 다른 곳을 누르면 다시 눈을 떠요.</p></div>
   <div class="card"><p><b>캐릭터가 안 보여요</b></p><p>메뉴 막대의 🐾에서 <b>가운데로 부르기</b>를 눌러요.</p></div>
-  <div class="card"><p><b>터미널을 쓰고 싶지 않아요</b></p><p><a href="https://github.com/lovejoohero0228/taktak-release/releases/latest" style="color:var(--accent)">Release 페이지</a>에서 dmg 파일을 받아도 돼요. 이때는 맥이 처음 한 번 실행을 막아요. <b>완료</b>를 누른 뒤 시스템 설정 → 개인정보 보호 및 보안 맨 아래에서 <b>그래도 열기</b>를 눌러 주세요.</p></div>
 </section>
 
 <section id="remove">
@@ -277,7 +292,7 @@
 
 <footer>
   <p class="star">마음에 드셨다면 <a href="https://github.com/lovejoohero0228/taktak-release">GitHub 에서 별 ⭐</a> 하나 눌러 주세요. 간식보다 좋아해요.</p>
-  꾹꾹이 · <a href="https://github.com/lovejoohero0228/taktak-release/releases/latest">내려받기</a> · <a href="https://github.com/lovejoohero0228/taktak-release/issues/new">문제가 있나요?</a>
+  꾹꾹이 · <a href="https://github.com/lovejoohero0228/taktak-release/issues/new">문제가 있나요?</a>
 </footer>
 
 <script>
@@ -287,7 +302,7 @@
     document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab); });
   }
   document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
-  setTab('ai');
+  setTab('mac');
   // 메뉴의 '제거하기'로 오면 접힌 부분을 펼친다
   function openRemove() { if (location.hash === '#remove') document.getElementById('removeBox').open = true; }
   addEventListener('hashchange', openRemove); openRemove();

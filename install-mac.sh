@@ -18,10 +18,15 @@ main() {
   TMP="$(mktemp -d)"
   trap 'rm -rf "${TMP:?}"' EXIT
   echo "꾹꾹이를 설치하고 있어요 ..."
-  curl -fsSL "$url" -o "$TMP/taktak-mac.zip"
-  ditto -x -k "$TMP/taktak-mac.zip" "$TMP/out"
+  if ! curl -fsSL "$url" -o "$TMP/taktak-mac.zip"; then
+    echo "설치 파일을 내려받지 못했어요. 인터넷 연결을 확인하고 같은 명령을 다시 실행해 주세요." >&2
+    exit 1
+  fi
   app="$TMP/out/꾹꾹이.app"
-  codesign --verify --deep --strict "$app"
+  if ! ditto -x -k "$TMP/taktak-mac.zip" "$TMP/out" || ! codesign --verify --deep --strict "$app"; then
+    echo "내려받은 파일이 온전하지 않아요. 같은 명령을 다시 실행해 주세요." >&2
+    exit 1
+  fi
 
   pkill -x taktak 2>/dev/null && sleep 1 || true
   mkdir -p "$dest"
